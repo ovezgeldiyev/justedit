@@ -1,0 +1,75 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  transition: 0.3s ease;
+  border-bottom: 1px solid #eeeeee;
+  &__inner {
+    padding: 24px 0 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &-logo {
+      display: flex;
+      align-items: center;
+      span {
+        width: 25px;
+        height: 25px;
+        display: flex;
+        margin-right: 6px;
+        img {
+          width: 100%;
+        }
+      }
+      p {
+        color: #bac0c4;
+        font-weight: 700;
+        font-size: 20.6px;
+        line-height: 27px;
+
+        b {
+          color: #54616c;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+// 1380px
+@include xxxlg-xxxxlg {
+  .header {
+    &__inner {
+      padding: 20px 0;
+    }
+  }
+}
+// 1024px
+@include lg-xlg {
+  .header {
+    &.active {
+      background-color: var(--main);
+    }
+  }
+
+}
+// 540px
+@include xsm-sm {
+  .nav {
+    &__inner {
+      padding: 50px 20px 20px 20px;
+    }
+  }
+}
+@keyframes sticky {
+  0% {
+    top: -60px;
+    opacity: 0;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+}
